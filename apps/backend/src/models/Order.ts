@@ -105,7 +105,7 @@ const orderSchema = new Schema<IOrder>(
 
 orderSchema.set("toJSON", {
   virtuals: true,
-  transform: (doc, ret) => {
+  transform: (doc, ret: any) => {
     if (ret.restaurantId && typeof ret.restaurantId === "object") {
       ret.restaurantName = ret.restaurantId.name;
     }
@@ -121,7 +121,7 @@ orderSchema.set("toJSON", {
 
 orderSchema.set("toObject", {
   virtuals: true,
-  transform: (doc, ret) => {
+  transform: (doc, ret: any) => {
     if (ret.restaurantId && typeof ret.restaurantId === "object") {
       ret.restaurantName = ret.restaurantId.name;
     }

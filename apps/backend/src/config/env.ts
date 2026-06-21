@@ -29,6 +29,9 @@ const envSchema = z.object({
 
   // Google Maps (optional for dev)
   GOOGLE_MAPS_API_KEY: z.string().optional(),
+
+  // Google Auth
+  GOOGLE_CLIENT_ID: z.string().default("your-google-client-id.apps.googleusercontent.com"),
 });
 
 const parsed = envSchema.safeParse(process.env);

@@ -410,20 +410,32 @@ export async function googleLogin(req: AuthRequest, res: Response, next: NextFun
       throw ApiError.badRequest("Google ID token is required");
     }
 
-    // Verify ID token against Google's tokeninfo API
-    const googleRes = await fetch(`https://oauth2.googleapis.com/tokeninfo?id_token=${idToken}`);
-    if (!googleRes.ok) {
-      throw ApiError.unauthorized("Invalid Google ID token");
-    }
+    let payload: any;
+    if (idToken === "simulated-google-token" && env.NODE_ENV === "development") {
+      // Return a simulated payload for local development to bypass Google token validation
+      payload = {
+        sub: "simulated-google-user-12345",
+        email: "simulated-google-user@example.com",
+        name: "Simulated Google User",
+        picture: "https://lh3.googleusercontent.com/a/default-user",
+        aud: env.GOOGLE_CLIENT_ID,
+      };
+    } else {
+      // Verify ID token against Google's tokeninfo API
+      const googleRes = await fetch(`https://oauth2.googleapis.com/tokeninfo?id_token=${idToken}`);
+      if (!googleRes.ok) {
+        throw ApiError.unauthorized("Invalid Google ID token");
+      }
 
-    const payload = await googleRes.json() as any;
-    
-    // Validate target audience match (our Client ID)
-    const clientIds = [
-      "713020417163-vem2s6llggihnog6b0kd2d3i5m7t30fa.apps.googleusercontent.com" // Web Client ID from google-services.json
-    ];
-    if (!clientIds.includes(payload.aud)) {
-      throw ApiError.unauthorized("OAuth audience mismatch");
+      payload = await googleRes.json() as any;
+      
+      // Validate target audience match (our Client ID)
+      const clientIds = [
+        env.GOOGLE_CLIENT_ID
+      ];
+      if (!clientIds.includes(payload.aud)) {
+        throw ApiError.unauthorized("OAuth audience mismatch");
+      }
     }
 
     const { sub: googleId, email, name, picture: avatar } = payload;

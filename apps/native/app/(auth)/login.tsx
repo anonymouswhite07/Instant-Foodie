@@ -84,7 +84,7 @@ export default function LoginScreen() {
     try {
       // Simulate Google Sign-In flow for sandbox/local dev environment simplicity.
       // In standalone builds, this receives the native idToken from GoogleCredential/Signin.
-      const simulatedToken = "713020417163-vem2s6llggihnog6b0kd2d3i5m7t30fa.apps.googleusercontent.com";
+      const simulatedToken = process.env.EXPO_PUBLIC_GOOGLE_CLIENT_ID || "simulated-google-token";
       const success = await googleAuthLogin(simulatedToken);
       if (success) {
         Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
