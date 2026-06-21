@@ -1,0 +1,6 @@
+{
+  "extends": "@instant_foodiev1/config/tsconfig.base.json",
+  "compilerOptions": {
+    "types": []
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "name": "instant_foodiev1",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "type": "module",
+  "scripts": {
+    "dev": "npm run dev --workspaces --if-present",
+    "build": "npm run build --workspaces --if-present",
+    "check-types": "npm run check-types --workspaces --if-present",
+    "dev:native": "npm run dev -w native",
+    "dev:rider": "npm run dev -w rider",
+    "dev:backend": "npm run dev -w backend",
+    "dev:admin": "npm run dev -w admin-web",
+    "dev:restaurant": "npm run dev -w restaurant-web",
+    "seed": "npm run seed -w backend"
+  },
+  "dependencies": {
+    "@instant_foodiev1/env": "*",
+    "dotenv": "^17.4.2",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@instant_foodiev1/config": "*",
+    "typescript": "^6.0.3"
+  },
+  "overrides": {
+    "react": "19.2.3",
+    "react-dom": "19.2.3"
+  }
+}
